@@ -1,0 +1,12 @@
+#!/bin/bash
+# Make the Google Assistant key its own key again, so it can open Claude Code. Run with: sudo bash fix-assistant-key
+# To undo: sudo rm /etc/udev/hwdb.d/62-assistant-key.hwdb && sudo systemd-hwdb update, then restart.
+set -e
+here=$(cd "$(dirname "$0")" && pwd)/assistant-key
+install -D -m644 -o root -g root "$here/62-assistant-key.hwdb" /etc/udev/hwdb.d/62-assistant-key.hwdb
+grep -qs '^\[assistant\]' /etc/keyd/cros.conf || install -D -m644 -o root -g root "$here/keyd-cros.conf" /etc/keyd/cros.conf
+systemd-hwdb update
+! command -v keyd >/dev/null || keyd reload || true
+udevadm trigger --settle --subsystem-match=input
+command -v keyd >/dev/null || echo "Note: keyd (the top-row key remapper) is missing; the Assistant key works without it."
+echo "Assistant key is set."

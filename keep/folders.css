@@ -1,0 +1,14 @@
+/* Solid black app folders; must be in an extension to outrank Blur my Shell. */
+#overviewGroup #appDisplay .overview-tile.app-folder {
+  background-color: #000000 !important;
+}
+#overviewGroup #appDisplay .overview-tile.app-folder:hover,
+#overviewGroup #appDisplay .overview-tile.app-folder:focus {
+  background-color: #262626 !important;
+}
+
+/* Dock app button: use the icon theme's three dots instead of the WhiteSur image. */
+#dash .show-apps .show-apps-icon, .show-apps .show-apps-icon {
+  background-image: none !important;
+  color: #ffffff !important;
+}

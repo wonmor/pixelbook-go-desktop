@@ -1,0 +1,31 @@
+@import 'colors.css';
+@import 'window_decorations.css';
+
+/* === mac window buttons (local change) === */
+headerbar button.titlebutton, .titlebar button.titlebutton,
+headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover,
+headerbar button.titlebutton:active, .titlebar button.titlebutton:active,
+headerbar button.titlebutton:backdrop, .titlebar button.titlebutton:backdrop {
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  border: none;
+  box-shadow: none;
+  color: transparent;
+  -gtk-icon-shadow: none;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 4px 1px;
+  margin: 0 2px;
+}
+headerbar button.titlebutton image, .titlebar button.titlebutton image { color: transparent; -gtk-icon-shadow: none; }
+/* Magnify like iPadOS and macOS. Total width stays the same, so nothing moves. */
+headerbar button.titlebutton, .titlebar button.titlebutton { transition: background-size 160ms ease-out; }
+headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover,
+headerbar button.titlebutton:active, .titlebar button.titlebutton:active {
+  background-size: 22px 22px;
+  min-width: 20px;
+  margin: 0;
+}
+/* === end mac window buttons === */

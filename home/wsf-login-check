@@ -1,0 +1,16 @@
+#!/bin/bash
+# At login: check wayland-scroll-factor still works; repair its setup if not.
+note() { echo "$1"; notify-send -a "Scroll speed" "Scroll speed needs attention" "$1" || true; }
+if ! command -v wsf >/dev/null; then
+  note "An update removed wayland-scroll-factor. Reinstall: sudo apt install ~/.local/share/wsf-keep/*.deb"
+  exit 0
+fi
+out=$(wsf doctor 2>&1)
+if ! grep -q 'scroll_value=yes' <<<"$out"; then
+  note "A libinput update looks incompatible with wayland-scroll-factor. Check for a newer version."
+elif ! grep -q '^gnome-shell library mapped: yes' <<<"$out"; then
+  if wsf repair; then note "Setup was repaired. Log out and back in to apply it."
+  else note "Automatic repair failed. Run: wsf doctor"; fi
+else
+  echo "OK: scroll factor active"
+fi

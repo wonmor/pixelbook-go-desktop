@@ -1,0 +1,3 @@
+#!/bin/bash
+# Assistant key: open a new terminal window with a new Claude Code session. A normal shell remains after quitting.
+exec ptyxis -d "$HOME" -T "Claude Code" -- bash -ic '"$HOME/.local/bin/claude"; exec bash'

@@ -1,0 +1,26 @@
+#!/bin/bash
+# After an Ubuntu upgrade: turn the apps' own package sources back on, and reinstall any app that went missing.
+# Your app data is kept. Run with: sudo bash fix-apps
+set -e
+here=$(cd "$(dirname "$0")" && pwd)/apps
+. /etc/os-release
+cp -r --no-preserve=ownership "$here/keys/." /
+for f in "$here"/lists/*.list; do
+  name=$(basename "$f" .list); new=$(sed "s/ resolute / $VERSION_CODENAME /" "$f")
+  # Some makers have a folder per Ubuntu version; only switch to it once it exists
+  ok=1
+  while read -r url suite; do curl -fsSLI -m 20 "${url%/}/dists/$suite/Release" >/dev/null 2>&1 || curl -fsSLI -m 20 "${url%/}/dists/$suite/InRelease" >/dev/null 2>&1 || ok=
+  done < <(sed -nE 's/^deb (\[[^]]*\] )?([^ ]+) ([^ ]+) .*/\2 \3/p' <<<"$new")
+  if [ -n "$ok" ]; then printf '%s\n' "$new" > "/etc/apt/sources.list.d/$name.list"; rm -f "/etc/apt/sources.list.d/$name.sources"; echo "on: $name"
+  else echo "not ready for $VERSION_CODENAME yet: $name (left as it is, try again later)"; fi
+done
+dpkg --add-architecture i386
+apt-get update
+missing=()
+for p in steam-launcher steam-libs-amd64 steam-libs-i386:i386 dropbox gimp libreoffice-writer libreoffice-calc libreoffice-impress obs-studio docker-ce; do
+  dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'ok installed' || missing+=("$p")
+done
+for p in "${missing[@]}"; do apt-get install -y "$p" || echo "Could not reinstall $p"; done
+for s in spotify; do snap list "$s" >/dev/null 2>&1 || snap install "$s"; done
+snap list obsidian >/dev/null 2>&1 || snap install obsidian --classic
+echo "Apps are set up."

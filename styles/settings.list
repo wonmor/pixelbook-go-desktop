@@ -1,0 +1,117 @@
+/org/gnome/shell/extensions/ask-search/shortcut	['XF86Launch8', '<Super>slash']
+/org/gnome/shell/extensions/dash2dock-lite/animate-icons	true
+/org/gnome/shell/extensions/dash2dock-lite/animation-bounce-height	0.59999999999999998
+/org/gnome/shell/extensions/dash2dock-lite/animation-magnify	0.0
+/org/gnome/shell/extensions/dash2dock-lite/animation-rise	0.0
+/org/gnome/shell/extensions/dash2dock-lite/animation-spread	0.0
+/org/gnome/shell/extensions/dash2dock-lite/apps-icon	true
+/org/gnome/shell/extensions/dash2dock-lite/apps-icon-front	true
+/org/gnome/shell/extensions/dash2dock-lite/autohide-dash	true
+/org/gnome/shell/extensions/dash2dock-lite/autohide-dodge	true
+/org/gnome/shell/extensions/dash2dock-lite/background-color	(0.0, 0.0, 0.0, 1.0)
+/org/gnome/shell/extensions/dash2dock-lite/blur-background	false
+/org/gnome/shell/extensions/dash2dock-lite/border-color	(1.0, 1.0, 1.0, 0.14999999999999999)
+/org/gnome/shell/extensions/dash2dock-lite/border-radius	5.0
+/org/gnome/shell/extensions/dash2dock-lite/border-thickness	0
+/org/gnome/shell/extensions/dash2dock-lite/customize-label	true
+/org/gnome/shell/extensions/dash2dock-lite/customize-topbar	true
+/org/gnome/shell/extensions/dash2dock-lite/dock-padding	1.6000000000000001
+/org/gnome/shell/extensions/dash2dock-lite/edge-distance	0.5
+/org/gnome/shell/extensions/dash2dock-lite/icon-size	0.14999999999999999
+/org/gnome/shell/extensions/dash2dock-lite/icon-spacing	0.75
+/org/gnome/shell/extensions/dash2dock-lite/label-background-color	(0.0, 0.0, 0.0, 1.0)
+/org/gnome/shell/extensions/dash2dock-lite/label-border-radius	4.0
+/org/gnome/shell/extensions/dash2dock-lite/lamp-app-animation	false
+/org/gnome/shell/extensions/dash2dock-lite/open-app-animation	true
+/org/gnome/shell/extensions/dash2dock-lite/running-indicator-color	(1.0, 1.0, 1.0, 0.84999999999999998)
+/org/gnome/shell/extensions/dash2dock-lite/running-indicator-style	2
+/org/gnome/shell/extensions/dash2dock-lite/separator-color	(1.0, 1.0, 1.0, 0.14999999999999999)
+/org/gnome/shell/extensions/dash2dock-lite/separator-thickness	1
+/org/gnome/shell/extensions/dash2dock-lite/topbar-background-color	(0.0, 0.0, 0.0, 1.0)
+/org/gnome/shell/extensions/dash2dock-lite/topbar-foreground-color	(1.0, 1.0, 1.0, 1.0)
+/org/gnome/shell/extensions/dash2dock-lite/trash-icon	true
+/org/gnome/shell/extensions/blur-my-shell/pipelines	{'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_000000000000'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>]>}, 'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_default_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <1>}>}>, <{'type': <'color'>, 'id': <'effect_default_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.5)>, 'blend_mode': <0>}>}>]>}, 'pipeline_dock': {'name': <'Dock'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_dock_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_dock_color'>, 'params': <{'color': <(0.12, 0.12, 0.13, 0.5)>}>}>]>}, 'pipeline_dock_light': {'name': <'Dock (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_dock_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <1>}>}>, <{'type': <'color'>, 'id': <'effect_dock_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.65000000000000002)>}>}>]>}, 'pipeline_backdrop': {'name': <'Backdrop'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_backdrop_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <1>}>}>]>}, 'pipeline_liquid_glass': {'name': <'Liquid Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_liquid_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'refraction'>, 'id': <'effect_liquid_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_liquid_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_vapor_glass': {'name': <'Vapor Glass'>, 'effects': <[<{'type': <'luminosity'>, 'id': <'effect_vapor_glass_luminosity'>, 'params': <{'saturation_multiplicator': <1.1000000000000001>}>}>, <{'type': <'wave'>, 'id': <'effect_vapor_glass_wave'>}>, <{'type': <'refraction'>, 'id': <'effect_vapor_glass_refraction'>, 'params': <{'tint': <0>}>}>, <{'type': <'noise'>, 'id': <'effect_vapor_glass_noise'>, 'params': <{'noise': <0.10000000000000001>}>}>]>}, 'pipeline_classic_light_background': {'name': <'Classic Light Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_light_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_light_color'>, 'params': <{'color': <(1.0, 1.0, 1.0, 0.25)>, 'blend_mode': <17>}>}>]>}, 'pipeline_classic_dark_background': {'name': <'Classic Dark Background'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_classic_dark_blur'>, 'params': <{'unscaled_radius': <30>, 'brightness': <0.59999999999999998>}>}>, <{'type': <'color'>, 'id': <'effect_classic_dark_color'>, 'params': <{'color': <(0.40000000000000002, 0.40000000000000002, 0.40000000000000002, 0.34999999999999998)>, 'blend_mode': <17>}>}>]>}, 'pipeline_no_blur': {'name': <'No Blur'>, 'effects': <@av []>}}
+/org/gnome/shell/extensions/blur-my-shell/settings-version	15
+/org/gnome/shell/extensions/blur-my-shell/appfolder/blur	false
+/org/gnome/shell/extensions/blur-my-shell/lockscreen/pipeline	'pipeline_no_blur'
+/org/gnome/shell/extensions/blur-my-shell/lockscreen/pipeline-dark	'pipeline_no_blur'
+/org/gnome/shell/extensions/blur-my-shell/lockscreen/pipeline-light	'pipeline_no_blur'
+/org/gnome/shell/extensions/blur-my-shell/overview/override-overview-component-style	true
+/org/gnome/shell/extensions/blur-my-shell/overview/style-components	3
+/org/gnome/shell/extensions/blur-my-shell/panel/blur	false
+/org/gnome/shell/extensions/blur-my-shell/panel/contrast-panel	false
+/org/gnome/shell/extensions/blur-my-shell/popup/blur	false
+/org/gnome/shell/extensions/blur-my-shell/popup/screenshot-corner-radius	36
+/org/gnome/shell/extensions/Logo-menu/custom-icon-path	'@HOME@/.local/share/icons/custom/google-logo-white.svg'
+/org/gnome/shell/extensions/Logo-menu/hide-icon-shadow	true
+/org/gnome/shell/extensions/Logo-menu/menu-button-icon-size	18
+/org/gnome/shell/extensions/Logo-menu/menu-button-terminal	'org.gnome.Ptyxis'
+/org/gnome/shell/extensions/Logo-menu/show-activities-button	false
+/org/gnome/shell/extensions/Logo-menu/show-lockscreen	true
+/org/gnome/shell/extensions/Logo-menu/show-power-options	true
+/org/gnome/shell/extensions/Logo-menu/use-custom-icon	true
+/org/gnome/shell/extensions/dash-to-dock/autohide	false
+/org/gnome/shell/extensions/dash-to-dock/background-opacity	0.34999999999999998
+/org/gnome/shell/extensions/dash-to-dock/click-action	'minimize-or-previews'
+/org/gnome/shell/extensions/dash-to-dock/custom-theme-shrink	true
+/org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size	48
+/org/gnome/shell/extensions/dash-to-dock/dock-fixed	true
+/org/gnome/shell/extensions/dash-to-dock/dock-position	'BOTTOM'
+/org/gnome/shell/extensions/dash-to-dock/extend-height	false
+/org/gnome/shell/extensions/dash-to-dock/intellihide	false
+/org/gnome/shell/extensions/dash-to-dock/show-apps-at-top	false
+/org/gnome/shell/extensions/dash-to-dock/show-mounts	false
+/org/gnome/shell/extensions/dash-to-dock/show-trash	true
+/org/gnome/shell/extensions/dash-to-dock/transparency-mode	'FIXED'
+/org/gnome/shell/extensions/ding/check-x11wayland	true
+/org/gnome/shell/extensions/ding/icon-size	'small'
+/org/gnome/shell/extensions/ding/show-home	false
+/org/gnome/shell/extensions/ding/show-trash	false
+/org/gnome/shell/extensions/ding/start-corner	'top-right'
+/org/gnome/shell/extensions/tiling-assistant/focus-hint-color	'rgb(203,67,20)'
+/org/gnome/shell/extensions/tiling-assistant/tiling-popup-all-workspace	true
+/org/gnome/shell/extensions/user-theme/name	'WhiteSur-Dark'
+/org/gnome/shell/enabled-extensions	['ding@rastersoft.com', 'tiling-assistant@ubuntu.com', 'snapd-search-provider@canonical.com', 'web-search-provider@ubuntu.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'blur-my-shell@aunetx', 'logomenu@aryan_k', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'dock-blur-bridge@local', 'dash2dock-lite@icedman.github.com', 'ask-search@wonmor.github.io']
+/org/gnome/shell/disable-extension-version-validation	true
+/org/gnome/shell/allow-extension-installation	true
+/org/gnome/shell/favorite-apps	['org.gnome.Nautilus.desktop', 'chromium_chromium.desktop', 'spotify_spotify.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.Settings.desktop']
+/org/gnome/desktop/interface/color-scheme	'prefer-dark'
+/org/gnome/desktop/interface/accent-color	'blue'
+/org/gnome/desktop/interface/gtk-theme	'Breeze'
+/org/gnome/desktop/interface/cursor-theme	'McMojave-cursors'
+/org/gnome/desktop/interface/cursor-size	24
+/org/gnome/desktop/interface/font-antialiasing	'grayscale'
+/org/gnome/desktop/interface/font-hinting	'slight'
+/org/gnome/desktop/interface/icon-theme	'ChromeOS'
+/org/gnome/desktop/interface/font-name	'Google Sans 10'
+/org/gnome/desktop/interface/document-font-name	'Google Sans 10'
+/org/gnome/desktop/interface/monospace-font-name	'Google Sans Code 10'
+/org/gnome/desktop/wm/preferences/theme	'WhiteSur-Dark'
+/org/gnome/desktop/wm/preferences/titlebar-font	'Google Sans Bold 11'
+/org/gnome/desktop/wm/preferences/button-layout	'close,minimize,maximize:'
+/org/gnome/desktop/background/picture-options	'zoom'
+/org/gnome/Ptyxis/font-name	'Google Sans Code 11'
+/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings	['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/claude-code/']
+/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/claude-code/name	'New Claude Code session'
+/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/claude-code/command	'@HOME@/.local/bin/new-claude-terminal'
+/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/claude-code/binding	'XF86Launch7'
+/org/gnome/desktop/interface/clock-format	'12h'
+/org/gnome/desktop/interface/clock-show-date	true
+/org/gnome/desktop/interface/clock-show-weekday	true
+/org/gnome/desktop/interface/enable-hot-corners	false
+/org/gnome/desktop/interface/show-battery-percentage	true
+/org/gnome/mutter/center-new-windows	true
+/org/gnome/mutter/edge-tiling	false
+/org/gnome/desktop/peripherals/touchpad/click-method	'fingers'
+/org/gnome/desktop/peripherals/touchpad/natural-scroll	true
+/org/gnome/desktop/peripherals/touchpad/tap-to-click	true
+/org/gnome/desktop/peripherals/touchpad/two-finger-scrolling-enabled	true
+/org/gnome/desktop/peripherals/touchpad/speed	0.48132780082987559
+/org/gnome/desktop/peripherals/mouse/speed	0.5
+/org/gnome/settings-daemon/plugins/power/ambient-enabled	false
+/org/gnome/settings-daemon/plugins/power/sleep-inactive-ac-timeout	3600
+/org/gnome/settings-daemon/plugins/power/sleep-inactive-ac-type	'nothing'
+/org/gnome/desktop/sound/theme-name	'ocean'
+/org/gnome/Ptyxis/use-system-font	false
+/org/gnome/Ptyxis/cursor-shape	'block'
+/org/gnome/shell/disabled-extensions	['ubuntu-dock@ubuntu.com']

@@ -1,0 +1,115 @@
+#!/bin/bash
+# At login: restore the custom black look if an update or upgrade removed parts of it.
+keep=~/.local/share/black-shell-style
+ext=~/.local/share/gnome-shell/extensions
+css=~/.themes/WhiteSur-Dark/gnome-shell/gnome-shell.css
+note() { echo "$1"; notify-send -a "Desktop look" "Desktop look needs attention" "$1" || true; }
+
+# Whole folders: put back only if missing, so newer versions are never overwritten
+unpack() { mkdir -p "$2"; tar -C "$2" -xzf "$keep/$1" "$3" && echo "Restored $3"; }
+[ -d ~/.themes/WhiteSur-Dark ] || unpack whitesur-theme.tar.gz ~/.themes WhiteSur-Dark
+for u in ask-search@wonmor.github.io dash2dock-lite@icedman.github.com blur-my-shell@aunetx logomenu@aryan_k compiz-alike-magic-lamp-effect@hermes83.github.com; do
+  [ -f "$ext/$u/metadata.json" ] || { unpack extensions.tar.gz "$ext" "$u"; note "$u was restored. Log out and back in to load it."; }
+done
+for f in Google-Sans Google-Sans-Code; do [ -d ~/.local/share/fonts/$f ] || { unpack google-fonts.tar.gz ~/.local/share/fonts $f; fc-cache -f; }; done
+fc=~/.config/fontconfig; mkdir -p $fc/conf.d
+[ -f $fc/fonts.conf ] || cp "$keep/fonts.conf" $fc/
+[ -f $fc/conf.d/99-hide-sf-fonts.conf ] || cp "$keep/99-hide-sf-fonts.conf" $fc/conf.d/
+[ -d ~/.local/share/icons/McMojave-cursors ] || unpack cursors.tar.gz ~/.local/share/icons McMojave-cursors
+
+# After an upgrade to a new Ubuntu or GNOME release, put the whole saved look back.
+# Between upgrades, your own later changes are left alone.
+release="$(. /etc/os-release; echo "$ID $VERSION_ID") gnome $(gnome-shell --version | grep -oE '[0-9]+' | head -1)"
+upgraded=
+if [ -f "$keep/release" ] && [ "$(cat "$keep/release")" != "$release" ]; then
+  upgraded=1; b=$keep/before-restore-$(date +%Y%m%d-%H%M%S); mkdir -p "$b"
+  dconf dump / > "$b/settings.dconf"; cp -a ~/.config/gtk-3.0 ~/.config/gtk-4.0 "$b/" 2>/dev/null
+  while IFS=$'\t' read -r k v; do [ -n "$k" ] && dconf write "$k" "$v"; done < "$keep/settings.list"
+  note "The system was upgraded, so your saved look was put back. The previous settings are in $b"
+fi
+echo "$release" > "$keep/release"
+
+# App styling, including the red, yellow and green window buttons
+if [ -n "$upgraded" ] || ! grep -qsF 'end mac window buttons' ~/.config/gtk-3.0/gtk.css || ! grep -qsF 'end mac window buttons' ~/.config/gtk-4.0/gtk.css; then
+  # Remove links first, so files are not written through them into a theme folder
+  find ~/.config/gtk-3.0 ~/.config/gtk-4.0 -maxdepth 1 -type l -delete 2>/dev/null
+  tar -C ~/.config -xzf "$keep/app-style.tar.gz" && echo "Restored app styling and window buttons"
+fi
+
+# Settings: put back only ones that were wiped, so later changes of yours are kept
+while IFS=$'\t' read -r k v; do
+  [ -n "$k" ] && [ -z "$(dconf read "$k")" ] && dconf write "$k" "$v" && echo "Restored setting $k"
+done < "$keep/settings.list"
+
+# Black menus and opened folders (theme file)
+if [ ! -f "$css" ]; then note "The WhiteSur-Dark theme is missing. Reinstall it to get the black menus back."
+else
+  changed=
+  grep -qF '=== end solid black menus ===' "$css" || { { echo; cat "$keep/menus.css"; } >> "$css"; changed=1; echo "Restored black menus"; }
+  # Readable password box on the lock screen
+  grep -qF '=== end login contrast ===' "$css" || { { echo; cat "$keep/login-contrast.css"; } >> "$css"; changed=1; echo "Restored lock screen contrast"; }
+  if [ -n "$changed" ] && [ "$(gsettings get org.gnome.shell.extensions.user-theme name)" = "'WhiteSur-Dark'" ]; then
+    gsettings set org.gnome.shell.extensions.user-theme name ''; sleep 1
+    gsettings set org.gnome.shell.extensions.user-theme name 'WhiteSur-Dark'
+  fi
+fi
+
+# Files that must exist
+if [ ! -f "$ext/dock-blur-bridge@local/stylesheet.css" ]; then
+  mkdir -p "$ext/dock-blur-bridge@local"; cp "$keep/dock-blur-bridge@local/"* "$ext/dock-blur-bridge@local/"
+  note "Black folder styling was restored. Log out and back in to apply it."
+fi
+logo=~/.local/share/icons/custom/google-logo-white.svg
+[ -f "$logo" ] || { mkdir -p "${logo%/*}"; cp "$keep/google-logo-white.svg" "$logo"; echo "Restored logo"; }
+
+# ChromeOS icons
+for t in ChromeOS CrosIcons CrosIcons-Dark; do
+  if [ ! -f ~/.local/share/icons/$t/index.theme ]; then
+    mkdir -p ~/.local/share/icons; tar -C ~/.local/share/icons -xzf "$keep/chromeos-icons.tar.gz"
+    echo "Restored ChromeOS icons"; break
+  fi
+done
+
+# Extensions: report only, so turning one off on purpose is respected
+enabled=$(gsettings get org.gnome.shell enabled-extensions); active=$(gnome-extensions list --active)
+for u in dash2dock-lite@icedman.github.com blur-my-shell@aunetx dock-blur-bridge@local logomenu@aryan_k user-theme@gnome-shell-extensions.gcampax.github.com; do
+  if grep -qF "'$u'" <<<"$enabled" && ! grep -qxF "$u" <<<"$active"; then note "$u is turned on but not running. It may need an update."; fi
+done
+
+# Login screen: needs admin rights, so report only (apt reapplies it after updates)
+if [ -f "$keep/used-login" ] && { ! grep -q '^background-picture-uri=.*login-background.jpg' /etc/gdm3/greeter.dconf-defaults || [ ! -f /usr/share/backgrounds/login-background.jpg ] ||
+   [ ! -f /etc/apt/apt.conf.d/99login-screen-style ] ||
+   ! gresource extract /usr/share/gnome-shell/gdm-theme.gresource /org/gnome/shell/theme/gdm.css 2>/dev/null | grep -F '=== end login contrast ===' >/dev/null; }; then
+  note "The login screen look was reset. Run: sudo bash $keep/fix-login-screen"
+fi
+# Android apps (Waydroid): needs admin rights, so report only
+[ -f "$keep/used-android" ] && {
+codename=$(. /etc/os-release; echo "$VERSION_CODENAME")
+if ! command -v waydroid >/dev/null || ! systemctl -q is-enabled waydroid-container.service 2>/dev/null ||
+   { systemctl -q is-enabled docker.service 2>/dev/null && ! systemctl -q is-enabled waydroid-docker-allow.service 2>/dev/null; } ||
+   { [ -n "$upgraded" ] && ! grep -qs "^deb .*repo.waydro.id/ $codename " /etc/apt/sources.list.d/waydroid.list; }; then
+  note "Android apps need repair after an update. Run: sudo bash $keep/fix-waydroid"
+fi
+}
+
+# Assistant key opens Claude Code: the key itself needs admin rights, so report only
+[ -x ~/.local/bin/new-claude-terminal ] || { install -D -m755 "$keep/assistant-key/new-claude-terminal" ~/.local/bin/new-claude-terminal; echo "Restored Assistant key launcher"; }
+if [ -f "$keep/used-keyboard" ] && ! grep -qs '^ KEYBOARD_KEY_d8=f16' /etc/udev/hwdb.d/62-assistant-key.hwdb; then
+  note "The Assistant key was reset. Run: sudo bash $keep/fix-assistant-key"
+fi
+# Camera and built-in mic: report only
+if [ -d /opt/libcamera-imx208 ] && ! ldconfig -p | grep -q 'libcamera.so.0.7 '; then
+  note "Ubuntu changed its camera software, so the camera fix needs an update. See https://github.com/wonmor/pixelbook-go-camera"
+fi
+mic=/usr/share/alsa/ucm2/conf.d/avs_dmic/Google-Atlas-1.0.conf
+[ ! -e "$mic.ubuntu" ] || [[ $(readlink "$mic") == *DMIC-2ch.conf ]] || note "The built-in mic setting was reset by an update. Run setup.sh --only sound again."
+
+[ -f "$keep/used-apps" ] || { echo "Check finished"; exit; }
+# Apps: updates need admin rights, so report only
+gone=
+for p in steam-launcher dropbox docker-ce obs-studio gimp libreoffice-writer; do dpkg-query -W -f='${Status}' $p 2>/dev/null | grep -q 'ok installed' || gone+=" $p"; done
+for p in spotify obsidian; do [ -e /snap/$p/current ] || gone+=" $p"; done
+if [ -n "$upgraded" ]; then note "Ubuntu was upgraded, which switches off some apps' updates. Run: sudo bash $keep/fix-apps"
+elif [ -n "$gone" ]; then note "Some apps are missing:$gone. To put them back: sudo bash $keep/fix-apps. If you removed them on purpose, ignore this."; fi
+
+echo "Check finished"

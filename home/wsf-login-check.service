@@ -1,0 +1,11 @@
+[Unit]
+Description=Check that wayland-scroll-factor is still active
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 10
+ExecStart=%h/.local/bin/wsf-login-check
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,34 @@
+#!/bin/bash
+# Save the current look settings as the ones to restore. Run after changing the look on purpose.
+keep=~/.local/share/black-shell-style; out=$keep/settings.list; tmp=$(mktemp)
+for d in ask-search dash2dock-lite blur-my-shell Logo-menu dash-to-dock ding tiling-assistant; do
+  p=/org/gnome/shell/extensions/$d/
+  dconf dump $p | while IFS= read -r l; do
+    case $l in '[/]') s=;; '['*) s=${l:1:-1}/;; *=*) printf '%s\t%s\n' "$p$s${l%%=*}" "${l#*=}";; esac
+  done
+done > "$tmp"
+for k in /org/gnome/shell/extensions/user-theme/name /org/gnome/shell/enabled-extensions /org/gnome/shell/disable-extension-version-validation /org/gnome/shell/allow-extension-installation /org/gnome/shell/favorite-apps \
+  /org/gnome/desktop/interface/{color-scheme,accent-color,gtk-theme,cursor-theme,cursor-size,font-antialiasing,font-hinting,icon-theme,font-name,document-font-name,monospace-font-name} \
+  /org/gnome/desktop/wm/preferences/{theme,titlebar-font,button-layout} \
+  /org/gnome/desktop/background/{picture-uri,picture-uri-dark,picture-options} /org/gnome/desktop/screensaver/picture-uri /org/gnome/Ptyxis/font-name \
+  /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/claude-code/{name,command,binding}; do
+  v=$(dconf read "$k"); [ -n "$v" ] && printf '%s\t%s\n' "$k" "$v"
+done >> "$tmp"
+[ -s "$tmp" ] && mv "$tmp" "$out" && echo "Saved $(wc -l < "$out") settings"
+
+# Files: refresh the saved copies. A folder that is missing keeps its older copy.
+pack() { # archive, base folder, items...
+  local a=$keep/$1 b=$2 i; shift 2
+  for i in "$@"; do [ -e "$b/$i" ] || { echo "Kept the old $a ($i is missing)"; return; }; done
+  tar -C "$b" -czf "$a.new" "$@" && mv "$a.new" "$a" && echo "Saved ${a##*/}"
+}
+x=~/.local/share/gnome-shell/extensions/dock-blur-bridge@local
+[ -f "$x/extension.js" ] && mkdir -p "$keep/dock-blur-bridge@local" && cp "$x"/* "$keep/dock-blur-bridge@local/"
+pack extensions.tar.gz ~/.local/share/gnome-shell/extensions ask-search@wonmor.github.io dash2dock-lite@icedman.github.com blur-my-shell@aunetx logomenu@aryan_k dock-blur-bridge@local compiz-alike-magic-lamp-effect@hermes83.github.com
+pack whitesur-theme.tar.gz ~/.themes WhiteSur-Dark
+pack chromeos-icons.tar.gz ~/.local/share/icons ChromeOS CrosIcons CrosIcons-Dark
+pack cursors.tar.gz ~/.local/share/icons McMojave-cursors
+if grep -qsF 'end mac window buttons' ~/.config/gtk-3.0/gtk.css && grep -qsF 'end mac window buttons' ~/.config/gtk-4.0/gtk.css; then
+  pack app-style.tar.gz ~/.config gtk-3.0/{gtk.css,colors.css,window_decorations.css,settings.ini,assets} \
+    gtk-4.0/{gtk.css,gtk-dark.css,gtk-Dark.css,gtk-Light.css,colors.css,window_decorations.css,settings.ini,assets,windows-assets} xsettingsd/xsettingsd.conf
+else echo "Kept the old app-style.tar.gz (window button styling is missing)"; fi

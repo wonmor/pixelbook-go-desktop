@@ -1,0 +1,24 @@
+#!/bin/bash
+# Put back Waydroid (Android apps) and its network rules after an Ubuntu upgrade.
+# Android apps and their data are kept. Run with: sudo bash fix-waydroid
+set -e
+here=$(cd "$(dirname "$0")" && pwd)/waydroid
+. /etc/os-release
+# Ubuntu upgrades switch off outside package sources, so turn Waydroid's back on if it supports this release
+if curl -fsSI "https://repo.waydro.id/dists/$VERSION_CODENAME/Release" >/dev/null 2>&1; then
+  install -m644 "$here/waydroid.gpg" /usr/share/keyrings/waydroid.gpg
+  rm -f /etc/apt/sources.list.d/waydroid.sources
+  echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ $VERSION_CODENAME main" > /etc/apt/sources.list.d/waydroid.list
+else echo "Waydroid's own source has no packages for $VERSION_CODENAME yet. Using Ubuntu's, if it has them."; fi
+command -v waydroid >/dev/null || { apt-get update; apt-get install -y waydroid; }
+install -m755 "$here/waydroid-docker-allow" /usr/local/sbin/waydroid-docker-allow
+install -m644 "$here/waydroid-docker-allow.service" /etc/systemd/system/waydroid-docker-allow.service
+systemctl daemon-reload
+systemctl enable --now waydroid-container.service
+if systemctl cat docker.service >/dev/null 2>&1; then systemctl enable waydroid-docker-allow.service; systemctl restart waydroid-docker-allow.service; fi
+if command -v ufw >/dev/null; then
+  ufw allow in on waydroid0 to any port 53 comment 'Waydroid DNS'
+  ufw allow in on waydroid0 to any port 67 proto udp comment 'Waydroid DHCP'
+  ufw route allow in on waydroid0 comment 'Waydroid internet'
+fi
+echo "Waydroid is set up."

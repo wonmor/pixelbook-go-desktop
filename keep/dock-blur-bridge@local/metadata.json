@@ -1,0 +1,7 @@
+{
+  "uuid": "dock-blur-bridge@local",
+  "name": "Dock Blur Bridge",
+  "description": "Blurs the background of the Dash2Dock Lite dock using Blur my Shell, which no longer supports that dock itself.",
+  "shell-version": ["50", "51", "52", "53", "54"],
+  "version-name": "1.0"
+}

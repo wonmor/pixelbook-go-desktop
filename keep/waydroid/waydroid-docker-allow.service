@@ -1,0 +1,12 @@
+[Unit]
+Description=Allow Waydroid internet access alongside Docker
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/waydroid-docker-allow
+
+[Install]
+WantedBy=docker.service

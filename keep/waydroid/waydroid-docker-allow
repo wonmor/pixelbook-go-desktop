@@ -1,0 +1,5 @@
+#!/bin/sh
+# Docker drops forwarded traffic by default. Let Waydroid reach the internet, and let replies back in.
+add() { iptables -w -C DOCKER-USER "$@" 2>/dev/null || iptables -w -I DOCKER-USER "$@"; }
+add -i waydroid0 -j ACCEPT
+add -o waydroid0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT

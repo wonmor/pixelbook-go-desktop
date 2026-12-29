@@ -1,0 +1,17 @@
+#!/bin/bash
+# Install (or reinstall) the login screen photo, contrast styling and update hook.
+# Run with: sudo bash fix-login-screen
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+dst=/usr/local/lib/login-screen-style
+install -d -m755 -o root -g root "$dst"
+install -m644 -o root -g root "$here/login-contrast.css" "$here/login-background.jpg" "$dst/"
+install -d -m755 -o root -g root "$dst/theme"
+install -m644 -o root -g root "$here"/login-theme/* "$dst/theme/"
+install -m755 -o root -g root "$here/login-screen-style" "$dst/apply"
+cat > /etc/apt/apt.conf.d/99login-screen-style <<'H'
+// Reapply the custom login screen look after every package install or upgrade
+DPkg::Post-Invoke { "if [ -x /usr/local/lib/login-screen-style/apply ]; then /usr/local/lib/login-screen-style/apply || true; fi"; };
+H
+"$dst/apply"
+echo "Login screen photo and contrast are set."

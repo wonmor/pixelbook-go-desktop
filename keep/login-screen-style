@@ -1,0 +1,62 @@
+#!/bin/bash
+# Reapply the login screen photo and high-contrast styling. Installed root-owned
+# in /usr/local/lib/login-screen-style and run by apt after every package change.
+# Builds a separate copy of the current distro theme; package files are untouched.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+here=/usr/local/lib/login-screen-style
+out=/usr/local/share/gnome-shell/login-contrast.gresource
+link=/usr/share/gnome-shell/gdm-theme.gresource
+prefix=/org/gnome/shell/theme
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# If the theme cannot be rebuilt, fall back to the distro theme so login still works
+fallback() {
+  echo "login-screen-style: $1; using the stock login theme" >&2
+  update-alternatives --remove gdm-theme.gresource "$out" || true
+  exit 0
+}
+
+# Photo
+photo=/usr/share/backgrounds/login-background.jpg
+conf=/etc/gdm3/greeter.dconf-defaults
+cmp -s "$here/login-background.jpg" "$photo" || install -m644 "$here/login-background.jpg" "$photo"
+if [ -f "$conf" ] && ! grep -q '^background-picture-uri=.*login-background.jpg' "$conf"; then
+  printf "\n# Login screen background\n[com/ubuntu/login-screen]\nbackground-picture-uri='file://%s'\nbackground-size='cover'\n" "$photo" >> "$conf"
+  [ ! -x /usr/share/gdm/generate-config ] || /usr/share/gdm/generate-config || true
+fi
+
+# Theme
+src=
+for c in /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource /usr/share/gnome-shell/gnome-shell-theme.gresource; do
+  if [ -f "$c" ] && gresource list "$c" | grep -qx "$prefix/gdm.css"; then src=$c; break; fi
+done
+[ -n "$src" ] || fallback "no distro login theme found"
+build() {
+  mkdir "$tmp/files" || return 1
+  gresource list "$src" > "$tmp/list" || return 1
+  while read -r r; do
+    f=$tmp/files/${r#"$prefix"/}
+    mkdir -p "${f%/*}" && gresource extract "$src" "$r" > "$f" || return 1
+  done < "$tmp/list"
+  # Pinned login theme, so distro theme updates do not change the look
+  for f in "$here"/theme/*; do
+    [ -f "$f" ] || continue
+    cp "$f" "$tmp/files/${f##*/}" || return 1
+    grep -qx "$prefix/${f##*/}" "$tmp/list" || echo "$prefix/${f##*/}" >> "$tmp/list"
+  done
+  cat "$here/login-contrast.css" >> "$tmp/files/gdm.css" || return 1
+  { echo "<gresources><gresource prefix=\"$prefix\">"
+    while read -r r; do echo "<file>${r#"$prefix"/}</file>"; done < "$tmp/list"
+    echo "</gresource></gresources>"; } > "$tmp/t.xml" || return 1
+  glib-compile-resources --sourcedir="$tmp/files" --target="$tmp/new.gresource" "$tmp/t.xml" || return 1
+  gresource extract "$tmp/new.gresource" "$prefix/gdm.css" | cmp -s - "$tmp/files/gdm.css" || return 1
+  [ "$(gresource list "$tmp/new.gresource" | sort)" = "$(sort "$tmp/list")" ]
+}
+build || fallback "rebuild failed"
+mkdir -p "${out%/*}"
+if ! cmp -s "$tmp/new.gresource" "$out"; then
+  install -m644 "$tmp/new.gresource" "$out.new"; mv "$out.new" "$out"
+fi
+update-alternatives --install "$link" gdm-theme.gresource "$out" 100 >/dev/null

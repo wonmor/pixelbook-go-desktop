@@ -1,0 +1,8 @@
+# Pixelbook Go touchpad (Elan 04F3:30C5): report 2x real resolution so
+# two-finger scrolling is half as fast. Raise this number for slower scrolling
+# (real value is 32), then: sudo systemd-hwdb update && reboot
+evdev:input:b0018v04F3p30C5*
+ EVDEV_ABS_00=::64
+ EVDEV_ABS_01=::64
+ EVDEV_ABS_35=::64
+ EVDEV_ABS_36=::64

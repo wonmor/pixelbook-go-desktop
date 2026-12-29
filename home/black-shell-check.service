@@ -1,0 +1,11 @@
+[Unit]
+Description=Restore solid black shell styling if a theme update removed it
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=%h/.local/bin/black-shell-check
+
+[Install]
+WantedBy=graphical-session.target

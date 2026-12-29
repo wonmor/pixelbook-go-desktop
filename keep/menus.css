@@ -1,0 +1,13 @@
+/* === solid black menus (local change) === */
+.popup-menu-content, .quick-settings, .quick-toggle-menu, .datemenu-popover,
+.candidate-popup-content, .modal-dialog, .notification-banner,
+.switcher-list, .workspace-switcher-container, .resize-popup, .osd-window {
+  background-color: #000000 !important;
+}
+.quick-toggle-menu {
+  border: 1px solid #333333 !important;
+}
+.app-folder-dialog {
+  background-color: #000000 !important;
+}
+/* === end solid black menus === */

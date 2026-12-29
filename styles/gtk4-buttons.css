@@ -1,0 +1,12 @@
+/* === mac window buttons: styled by the theme rules above === */
+/* Magnify like iPadOS and macOS: all three on hover, more under a finger */
+headerbar windowcontrols button.close, headerbar windowcontrols button.maximize, headerbar windowcontrols button.minimize {
+  transition: transform 160ms ease-out;
+}
+headerbar windowcontrols:hover button.close, headerbar windowcontrols:hover button.maximize, headerbar windowcontrols:hover button.minimize {
+  transform: scale(1.3);
+}
+headerbar windowcontrols button.close:active, headerbar windowcontrols button.maximize:active, headerbar windowcontrols button.minimize:active {
+  transform: scale(1.7);
+}
+/* === end mac window buttons === */

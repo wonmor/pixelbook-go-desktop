@@ -1,0 +1,3 @@
+# Google Assistant key (scancode d8): its own key (F16, seen by the desktop as XF86Launch7) instead of a second Super.
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnGoogle:pn*:pvr*
+ KEYBOARD_KEY_d8=f16
