@@ -26,6 +26,7 @@ On other computers it leaves out the Pixelbook-only parts by itself.
 - Dark style, blue accent colour
 - Solid black menus, quick settings, calendar, notifications, dialogs and app switcher
 - Solid black app folders, both closed and open, turning dark grey when pointed at
+- Thin dark grey outline around quick settings menus, so black on black stays readable
 - Solid black top bar with white text, no blur
 - Lock screen shows the wallpaper sharp, without blur or dimming
 - Battery percentage, 12-hour clock with weekday and date, no hot corner
@@ -51,21 +52,25 @@ On other computers it leaves out the Pixelbook-only parts by itself.
 
 ### Window buttons (`buttons`)
 - Red, yellow and green at the top left, in the order close, minimize, maximize
-- They grow when you point at them and grow more when pressed, like iPadOS and macOS
-- The same buttons in older GTK 3 apps
+- **They zoom like on iPadOS and macOS:** all three grow to 1.3 times their size when you point at them, and the one
+  you press or touch grows to 1.7 times, with a short 0.16 second animation
+- The same buttons in older GTK 3 apps, growing from 16 to 22 pixels without moving anything around them
+- Grey when the window is not in front, in GTK 3 apps
 
 ### Dock (`extensions`, `settings`)
 - Floating black dock that hides when a window needs the space
 - No magnification, no lifting, a small bounce when an app opens
 - More padding and more space between icons, smaller icons, slightly rounded corners, no outline
 - Fainter separator, black app name labels
-- White dot under running apps, moved further below the icon
+- White dot under running apps, 1.8 times further below the icon than the dock normally puts it
 - Trash and app button shown
 - Pinned: Files, Chromium, Spotify, Terminal, Settings
 - Minimized windows get sucked into the dock (magic lamp)
 
 ### Touchscreen (`extensions`, our own `dock-blur-bridge@local`)
-- One-finger scrolling with glide in the terminal and Claude Code, including after a three-finger swipe
+- One-finger scrolling with glide in the terminal and Claude Code
+- Scrolling keeps working after a three-finger swipe; fingers GNOME forgets to report as lifted are dropped after 0.7 seconds
+- Holding a finger still, and touching the title bar or tabs, work as before
 - Tapping the dock's app button and trash works; before, only a mouse click did
 - 3, 4 or 5 finger swipes on the screen; GNOME accepts only 3
 - Connects Blur my Shell to this dock, in case you turn dock blur back on
@@ -103,13 +108,8 @@ On other computers it leaves out the Pixelbook-only parts by itself.
 - Zoom starts with the camera fix
 - Waydroid with Google Play for Android apps, with internet access that works alongside Docker
 
-### Surviving updates (`keep`)
-- At every login, `black-shell-check` puts back settings, styling, icons, fonts and extensions that an update removed
-- After an upgrade to a new Ubuntu or GNOME version, it puts back the whole saved look, and keeps a copy of what was there
-- Your own later changes are kept. After changing the look on purpose, run `black-shell-save`
-- It tells you, with the command to run, when something needs your password to repair
-- Extensions do not update themselves, so an untested version cannot break the desktop
-- Extensions are not refused only because GNOME has a newer version number
+### Surviving updates and upgrades (`keep`)
+See [below](#how-it-survives-updates-and-upgrades).
 
 ### Tried and changed back
 Dock blur, a white dock, and ChromeOS window buttons on the right.
@@ -117,6 +117,43 @@ Dock blur, a white dock, and ChromeOS window buttons on the right.
 ### Made along the way
 [Sans Everywhere](https://github.com/wonmor/sans-everywhere) (just the fonts, on any desktop) and
 [Glass Capture](https://github.com/wonmor/glass-capture) (records Google Glass).
+
+## How it survives updates and upgrades
+
+Three layers: most things live where Ubuntu does not touch them, a check at every login repairs the rest, and a full
+restore runs after moving to a new Ubuntu version.
+
+**1. Out of the way of updates**
+
+| Part | How |
+|---|---|
+| Theme, icons, pointers, fonts, extensions, settings | In the home folder, which updates and upgrades leave alone |
+| Extensions | Automatic extension updates are blocked with a read-only folder, so an untested version cannot replace a working one |
+| New GNOME versions | GNOME is told not to refuse an extension only because of its version number |
+| Camera | Its own copy in `/opt`, separate from Ubuntu's camera software |
+| Microphone | A `dpkg-divert`, so sound updates do not overwrite the two-channel profile |
+| Assistant key, top row, touchpad, speakers | Separate files in `/etc` that belong to no Ubuntu package |
+| Login screen | An apt hook rebuilds it after every package install or update, from the current Ubuntu theme. If that fails, it falls back to Ubuntu's own login screen, so you can always sign in |
+
+**2. Checked at every login** by `black-shell-check`
+
+- Puts back anything missing: theme, icons, pointers, fonts, extensions, logo, black menus, window button styling and the
+  Assistant key's launcher
+- Puts back settings that were wiped, and only those, so your own later changes are kept
+- Checks the login screen, Assistant key, camera, microphone, Android and apps. These need your password to repair, so it
+  shows a notification with the exact command
+- `wsf-login-check` does the same for scrolling speed, and keeps the installer in case an update removes it
+
+**3. After an upgrade to a new Ubuntu or GNOME version**
+
+- It notices that the version changed and puts back the whole saved look, after keeping a copy of what was there
+- `fix-apps` turns the apps' own package sources back on, which Ubuntu upgrades switch off, and reinstalls missing apps
+- `fix-waydroid` does the same for Android apps, and keeps their data
+
+Changed something on purpose? Run `black-shell-save`, and that becomes the look to restore.
+
+**What it cannot promise:** a new GNOME version can break an extension until its maker updates it, and a new camera software
+version needs the camera driver rebuilt. A clean reinstall removes everything, but `./setup.sh` brings it back.
 
 ## Left out on purpose
 Personal photos, accounts, private apps and a few personal settings.
