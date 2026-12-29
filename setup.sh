@@ -165,7 +165,7 @@ L
 }
 
 do_search() {
-  git clone -q --depth 1 https://github.com/wonmor/natural-language-spotlight-search "$work/search" && "$work/search/install.sh"
+  git clone -q --depth 1 https://github.com/wonmor/natural-language-search-linux "$work/search" && "$work/search/install.sh"
 }
 
 do_buttons() {

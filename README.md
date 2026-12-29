@@ -83,7 +83,7 @@ On other computers it leaves out the Pixelbook-only parts by itself.
 - Search key + top row gives F1 to F10; Alt + Backspace is Delete; Alt + brightness changes the keyboard light; Ctrl + overview takes a screenshot
 
 ### Search (`search`)
-- [Natural Language Spotlight Search](https://github.com/wonmor/natural-language-spotlight-search): apps, files, settings and sums as you type, and plain-language requests through Claude Code
+- [Natural Language Search](https://github.com/wonmor/natural-language-search-linux): apps, files, settings and sums as you type, and plain-language requests through Claude Code
 
 ### Login screen (`login`)
 - Your wallpaper instead of the theme's built-in picture
